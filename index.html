@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Map Playground</title>
+    <meta name="theme-color" content="#08080f" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <style>
+      html, body, #map { margin: 0; height: 100%; }
+      #hud, #nav {
+        position: absolute; z-index: 1; box-sizing: border-box;
+        background: rgba(0, 0, 0, 0.8); color: #fff;
+        font: 14px/1.4 system-ui, sans-serif; border-radius: 8px;
+      }
+      #hud { top: 12px; left: 12px; width: min(340px, calc(100% - 76px)); padding: 8px 12px; }
+      #hud select, #hud input {
+        font: inherit; border-radius: 4px; border: 1px solid #666; background: #222; color: #fff;
+        padding: 4px 6px; box-sizing: border-box;
+      }
+      .field { display: flex; gap: 6px; margin-top: 6px; }
+      .field input { flex: 1; min-width: 0; font-size: 16px; padding: 6px 8px; }
+      .field button { padding: 2px 8px; }
+      .results { list-style: none; margin: 4px 0 0; padding: 0; max-height: 40vh; overflow-y: auto; }
+      .results li { padding: 6px 8px; border-radius: 4px; cursor: pointer; }
+      .results li:hover, .results li:focus { background: #333; }
+      .results small { display: block; color: #aaa; }
+      .results[hidden] { display: none; }
+      #modes { display: flex; margin-top: 8px; border: 1px solid #666; border-radius: 6px; overflow: hidden; }
+      #modes button {
+        flex: 1; border: 0; border-radius: 0; background: transparent; padding: 6px 2px; white-space: nowrap;
+      }
+      #modes button + button { border-left: 1px solid #666; }
+      #modes button[aria-selected="true"] { background: #1a73e8; font-weight: 600; }
+      .row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+      button {
+        font: inherit; color: #fff; background: #333; border: 1px solid #666;
+        border-radius: 4px; padding: 4px 10px; cursor: pointer;
+      }
+      button[aria-pressed="true"] { background: #1a73e8; border-color: #1a73e8; }
+      button.primary { background: #1a73e8; border-color: #1a73e8; font-weight: 600; }
+      #nav { left: 12px; right: 12px; bottom: 36px; padding: 10px 14px; }
+      #nav[hidden], #nav [hidden] { display: none; }
+      #navTitle { font-size: 20px; font-weight: 600; line-height: 1.25; }
+      #navSub { color: #ccc; margin-top: 2px; }
+      .player { pointer-events: none; line-height: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="hud">
+      <label>Theme <select id="theme"></select></label>
+      <div id="status"></div>
+      <div class="field">
+        <input id="fromInput" type="search" placeholder="From: my location" autocomplete="off" aria-label="Start point (empty means my location)" />
+        <button id="pickFrom" type="button" aria-pressed="false" title="Pick the start on the map" aria-label="Pick the start on the map">📍</button>
+      </div>
+      <ul id="fromResults" class="results" hidden></ul>
+      <div class="field">
+        <input id="search" type="search" placeholder="Where to?" autocomplete="off" aria-label="Search for a destination" />
+        <button id="pickTo" type="button" aria-pressed="false" title="Pick the destination on the map" aria-label="Pick the destination on the map">📍</button>
+      </div>
+      <ul id="results" class="results" hidden></ul>
+      <div id="modes" role="tablist" aria-label="Travel mode"></div>
+      <div class="row">
+        <button id="follow" type="button" aria-pressed="true">Follow</button>
+        <button id="drive" type="button" aria-pressed="false">Heading-up 3D</button>
+      </div>
+    </div>
+    <div id="map"></div>
+    <div id="nav" hidden>
+      <div id="navTitle"></div>
+      <div id="navSub"></div>
+      <div class="row">
+        <button id="navStart" type="button" class="primary" hidden>Start</button>
+        <button id="navCancel" type="button">Cancel</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
